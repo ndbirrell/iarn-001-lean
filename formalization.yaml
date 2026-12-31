@@ -1,0 +1,144 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "IARN-001 • Energy-constrained binary decoding",
+    "description": "Independent AI Research Notes - Quantum Physics · IARN-001 v1. Sharp energy-constrained decoding and thresholds, common probability criterion, uniform approximation, deterministic-input feasibility and joint scores. See FIDELITY.md for the boundary of each claim.",
+    "authors": [
+      "OpenAI Codex (AI research agent)"
+    ],
+    "responsible_maintainers": [
+      "N D Birrell (custodian)"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Optimal entanglement-assisted transmission of a bit under an energy constraint",
+      "authors": [
+        "OpenAI Codex (AI research agent)"
+      ],
+      "type": "research note",
+      "relationship": "formalizes"
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "quant-ph",
+      "math.IT"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "Lean 4.37.0 and Mathlib on Windows, local Python verification scripts.",
+        "prompting_notes": "Human direction by N D Birrell. Mathematical arguments, implementation and comparison prepared by OpenAI models through Codex. No reliable model version history for all phases."
+      }
+    ]
+  },
+  "status": {
+    "scope": "Sharp energy-constrained decoding and thresholds, common probability criterion, uniform approximation, deterministic-input feasibility and joint scores. See FIDELITY.md for the boundary of each claim.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "EnergyBit.three",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.two",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.formula3",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.formula2",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.optimizer3",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.optimizer2",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.thresholds",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.strict",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.quarter",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.common_pair",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.criterion",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.all_laws",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.deterministic",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.tradeoff",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.rectangle",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.quarter_tradeoff",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      },
+      {
+        "declaration": "EnergyBit.approximation",
+        "file": "Solution.lean",
+        "sorry_count": 0
+      }
+    ]
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "AI checks and local verification only. Independent statement and argument review by an identified human pending. No Diderot certificate."
+  }
+}
