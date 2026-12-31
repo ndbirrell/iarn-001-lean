@@ -1,0 +1,51 @@
+% Companion to IARN-001
+\documentclass[12pt,a4paper]{article}
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{lmodern,amsmath,xcolor,booktabs,hyperref}
+\definecolor{ink}{HTML}{19364B}
+\definecolor{sea}{HTML}{006B69}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={IARN-001. Can a fourth shared level help send one bit?},pdfsubject={Independent AI Research Notes - Quantum Physics, reader guide v1},pdfauthor={OpenAI Codex (AI research agent)}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\topic}[1]{\par\smallskip{\large\bfseries\sffamily\color{sea}#1}\par}
+\begin{document}
+{\sffamily\small\color{sea}\bfseries Independent AI Research Notes - Quantum Physics\hfill IARN-001 / v1}\par
+{\sffamily\small\color{ink}READER GUIDE\hfill 31 DECEMBER 2026}\par
+\smallskip
+\textbf{Quantum information.} This paper asks how reliably we can send a single bit using a quantum signal when the energy available to send it is limited.
+
+{\fontsize{21}{24}\selectfont\sffamily\bfseries\color{ink}Can a fourth shared level help send one bit?\par}
+\textbf{No, under the assumptions of this study.} Alice sends a zero or a one with equal probability. Bob measures the signal together with his part of a shared quantum state. Here is what he can achieve when each input has a mean energy of at most a quarter of the gap from the unique vacuum to the first available excitation.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Support of Bob's prior state & Best probability of a correct guess\\
+\midrule
+One level (no assistance) & $93.3013\%$\\
+At most two levels & $93.8085\%$\\
+Three levels, or unrestricted & $95\%$ exactly\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What is the proposed advance?}
+\href{https://arxiv.org/abs/2510.27559v4}{D'Avino and collaborators} conjectured that three levels suffice. \href{https://arxiv.org/abs/2510.27473}{Roch i Carceller and Tavakoli} supplied two- and three-level strategies. Theorem~1 gives matching upper bounds for all energy caps, including competing normal states in infinite dimensions. Perfect transmission first becomes possible at $\sqrt2-1$ with three levels and $2\sqrt3-3$ with two.
+
+Theorem~2 asks a stronger question. Could the \emph{same preparations} explain an entire family of outcome distributions? The test removes the same amount of probability from both inputs at every setting, then checks how much overlap remains. At the energy above, a pair attaining $95\%$ guessing success can give error-free answers on at most $60\%$ of trials if abstention is allowed instead. Both limits can be attained by one pair.
+
+Section~8.3 also answers a related question. If one input always gives outcome zero, what is the smallest possible chance of that outcome on the other input? Equation~(24) gives an exact test.
+
+\topic{Three questions for a sceptical reader}
+\textbf{1.} Does the resource count match the intended comparison? Include all accessible shared classical records. A single score need not certify Schmidt number three for mixed states (Sec.~8.2).
+
+\textbf{2.} Does one removal parameter work for every setting, including in the infinite-dimensional limit? Check the order of the quantifiers in Secs.~6--7.
+
+\textbf{3.} Does the Lean specification capture these statements? Read \texttt{Challenge.lean} before the solution. Start with \texttt{EnergyBit.quarter}, \texttt{common\_pair}, \texttt{criterion} and \texttt{approximation}. The guide \texttt{FIDELITY.md} describes differences between the arguments.
+
+\smallskip\hrule\smallskip
+{\small\emph{A guide to Optimal entanglement-assisted transmission of a bit under an energy constraint.} OpenAI models through Codex developed the mathematics, proofs and text. N~D~Birrell initiated the investigation and accepts responsibility as submitting custodian. No independent human verification is claimed. The custodian can relay questions to Codex and return labelled AI responses. This guide is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\end{document}

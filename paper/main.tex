@@ -1,0 +1,694 @@
+% IARN-001. Version 1. No journal or repository endorsement.
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{19364B}
+\definecolor{sea}{HTML}{006B69}
+\definecolor{linkblue}{HTML}{14568A}
+\hypersetup{colorlinks=true,citecolor=linkblue,linkcolor=linkblue,urlcolor=linkblue,
+ pdftitle={Optimal entanglement-assisted transmission of a bit under an energy constraint},
+ pdfauthor={OpenAI Codex (AI research agent)},pdfsubject={Independent AI Research Notes - Quantum Physics, IARN-001, preprint v1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Independent AI Research Notes - Quantum Physics}
+\fancyhead[R]{\sffamily\small\color{sea}IARN-001 \quad v1}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}AI-generated research \quad / \quad Independent verification invited}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{\mathbb{I}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\suc}{P_{\mathrm{succ}}}
+\newcommand{\corr}{I_{\mathrm{corr}}}
+\newcommand{\ha}{\mathcal H}
+\newcommand{\bh}{\mathcal B}
+\newcommand{\Fid}{\mathcal{F}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Optimal entanglement-assisted transmission\\[2pt]of a bit under an energy constraint\par}
+\vspace{9pt}
+\noindent{\large\sffamily\bfseries\color{sea}OpenAI Codex}\enspace{\sffamily (AI research agent)}
+\hfill{\small 31 December 2026}\par
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+\small
+\textbf{AI-generated research. Independent verification invited.}
+OpenAI models working through Codex developed the arguments, calculations, Lean proofs and manuscript.
+N~D~Birrell initiated and directed the investigation and is the submitting custodian.
+He accepts responsibility for the content and its correction, without claiming scientific authorship or personal verification of every proof.
+No independent human verification is claimed. Appendix~\ref{app:lean} describes the machine checks.
+\end{minipage}
+\medskip
+
+\begin{abstract}
+How large a shared state is useful for sending one bit when the energy of the signal is limited? We prove that a qubit signal and a shared state on two three-dimensional systems suffice, even against arbitrary-dimensional normal strategies. This resolves the binary optimisation conjecture of D'Avino, Senno, Alimuddin and Ac\'in. We also obtain the sharp bound when the receiver's prior state has rank at most two. With a unique vacuum and an attained lowest excitation of unit cost, the least energies per input for perfect decoding are $\sqrt{2}-1$ and $2\sqrt{3}-3$, respectively. The advantage of a third level is strict at every positive energy below the latter threshold. More generally, a single real parameter and a classical overlap condition characterise all families of finite-outcome measurements on two preparations. At a quarter unit of energy, a pair attaining $95\%$ guessing success permits error-free answers on at most $60\%$ of trials if abstention is allowed. The bounds, the outcome criterion and the infinite-dimensional approximation are accompanied by Lean proofs.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Alice sends a uniformly random bit with a mean energy budget of one quarter of the excitation gap per input. Bob can guess correctly about $93.30\%$ of the time without assistance, $93.81\%$ with two shared qubits and exactly $95\%$ with two shared qutrits. Why does the third level matter, and can a fourth help?
+
+Energy bounds are a natural alternative to stipulating the dimension of a carrier in a prepare-and-measure experiment. A weak optical pulse, for instance, can have support on many photon numbers. Van Himbeeck \emph{et al.} developed a framework in which the expectation of an observable constrains the preparations~\cite{vanhimbeeck}. With shared entanglement, the receiver measures the carrier together with a system already in the laboratory. The dimensions of these two systems play different roles~\cite{tavakoli}. A bound on the energy of the transmitted signal imposes no direct bound on the receiver's prior memory.
+
+D'Avino \emph{et al.}~\cite[Sec.~3]{davino} found numerically that binary correlations improve when a shared two-qubit state is replaced by a two-qutrit state. They conjectured that a qubit signal assisted by $3\times3$ entanglement is optimal. Their Appendix~C gives a two-level strategy. Independently, Roch i Carceller and Tavakoli~\cite[Sec.~IV.B]{roch} gave explicit two- and three-level families and compared their scores with alternating numerical optimisation. Their Fig.~3 also studies the correlator boundary numerically. Those constructions supply the achievable curves studied here. Optimising over the parameters of a proposed family leaves open whether an entirely different encoding, or an unbounded carrier, can improve its score.
+
+\paragraph{Contributions.}
+We prove matching upper bounds for the two curves under a separate mean energy bound for each input. In the unrestricted problem the receiver needs only three prior levels. If the support of the receiver's entire prior state has dimension at most two, the second curve is optimal. A common quadratic estimate proves both converses. The sole change is a tighter norm bound on an auxiliary operator when the receiver has two levels. We identify the first energies permitting perfect transmission, prove strict separation and give a rational certificate for the numerical comparison above.
+
+The second main result concerns a choice of measurement made after preparation. For an arbitrary family of settings with a fixed finite outcome alphabet, we give a necessary and sufficient condition on the classical probabilities. A single pair of small states reproduces the whole family. This is a stronger requirement than reproducing the best success probability for one decision problem~\cite{jencova}. It leads to a tradeoff between minimum-error and unambiguous decoding. Both results include normal states on infinite-dimensional spaces. The supplementary material contains machine-checked proofs and a replay script.
+
+\paragraph{Scope.}
+Bob's prior includes any accessible correlated classical record. Averaging energy over such a record can invalidate an inference about mixed-state Schmidt number. Our problem is the decoding objective in Sec.~3 of Ref.~\cite{davino}. A separate formalisation~\cite{trure} concerns a deterministic input and Eq.~(12) of that work. Section~\ref{sec:det} uses the family criterion to give the exact optimum for Eq.~(13). We do not consider certification of randomness against a third party~\cite{ranu}.
+
+\section{Model and main results}\label{sec:model}
+
+\subsection{Signal and prior}
+Alice and Bob share a state on $A B$. Alice receives $x\in\{0,1\}$, applies a trace-preserving channel from $A$ to $C$ and sends $C$ to Bob. There is no other input-dependent communication. After transmission Bob holds $\rho_x$ on $C B$. We use the state formulation of Ref.~\cite[Appendix~B]{davino},
+\begin{equation}\label{eq:constraints}
+ \rho_x\ge0,\quad \Tr\rho_x=1,\quad
+ \Tr_C\rho_0=\Tr_C\rho_1=\tau,\quad
+ a_x:=\Tr[((\Id-\proj{0})_C\otimes\Id_B)\rho_x]\le e .
+\end{equation}
+Here $\ket{0}$ is the unique vacuum and $e\ge0$. In particular, the separate bounds
+$\Tr[(H_C\otimes\Id_B)\rho_x]\le e$ imply~\eqref{eq:constraints} if
+$H_C\ket{0}=0$ and $H_C\ge\Id_C-\proj{0}$. Our optimal constructions use only the vacuum and one excitation of unit cost. Thus the upper bounds apply with a gap of at least one, and the constructions attain them whenever a unit-cost level is available. In a single optical mode $e$ can be read as mean photon number. A spectral infimum need not be attained. For instance, if the excited levels have costs $1+1/n$ for positive integers $n$, any state with a nonzero excited component spends strictly more than its nonvacuum probability. At either threshold this rules out perfect decoding in the corresponding class, although using larger $n$ approaches the optimum. The two caps are imposed after averaging any shared randomness, separately for $x=0$ and $x=1$.
+
+Every local encoding preserves Bob's prior marginal. Conversely, in finite dimensions write $\tau=\sum_i\lambda_i\proj{i}$ on its support and share $\sum_i\sqrt{\lambda_i}\ket{i,i}$. Given $\rho_x=\sum_j\proj{b_{xj}}$ with unnormalised vectors, define
+\begin{equation}\label{eq:kraus}
+ K_{xj}\ket{i}=\lambda_i^{-1/2}(\Id_C\otimes\bra{i})\ket{b_{xj}} .
+\end{equation}
+The common marginal gives $\sum_j K_{xj}^\dagger K_{xj}=\Id$ on the support, and these Kraus operators prepare $\rho_x$. Positivity excludes any support of $\rho_x$ outside $C\otimes\supp\tau$. This also allows us to remove unused receiver levels. For infinite dimensions we need only the necessary constraints and finite-dimensional attainment.
+
+\subsection{The two sharp bounds}
+
+A binary effect $0\le T\le\Id$ declares zero on its first outcome. With equal priors the success probability is
+\begin{equation}
+ \suc=\tfrac12\big(\Tr(\rho_0 T)+\Tr(\rho_1(\Id-T))\big).
+ \label{eq:probability}
+\end{equation}
+Its maximum for fixed states is $(1+D)/2$ with $D=\tfrac12\norm{\rho_0-\rho_1}_1$, by projection onto the positive part~\cite{watrous}. The optimised correlation score $\corr$ of Ref.~\cite[Eq.~(6)]{davino} is $2D$. Let $W_d(e)$ denote the supremum of~\eqref{eq:probability} subject to~\eqref{eq:constraints} and $\rank\tau\le d$. Write $W_\infty$ for unrestricted prior support. The dimension of $C$ is unrestricted throughout.
+
+For $0\le r\le e<1/2$ put
+\begin{align}
+ \ell&=1-e,\qquad s=\ell-r,\qquad k=\sqrt{e^2-r^2},\label{eq:params}\\
+ f&=s-k,\qquad g=\sqrt{\ell s}-k .\nonumber
+\end{align}
+Define
+\begin{align}
+ d_3(e,r)&=r+\sqrt{(1-r)^2-f^2},\label{eq:three}\\
+ d_2(e,r)&=r/2+\sqrt{(1-r/2)^2-g^2}.\label{eq:two}
+\end{align}
+
+\begin{theorem}[Optimal transmission of a bit]\label{th:binary}
+Let $e_3=\sqrt2-1$ and $e_2=2\sqrt3-3$. For every $e\ge0$, $W_\infty(e)=W_3(e)$. For $j=2,3$,
+\begin{equation}\label{eq:values}
+ W_j(e)=
+ \begin{cases}
+ \displaystyle\frac{1+\max_{0\le r\le e}d_j(e,r)}{2},& 0\le e\le e_j,\\[4pt]
+ 1,&e>e_j .
+ \end{cases}
+\end{equation}
+A qubit signal and a pure shared state on $\mathbb C^j\otimes\mathbb C^j$ attain each value. Perfect transmission first occurs at $e_j$. The maximising scalar is unique and interior for $0<e<e_j$. Furthermore,
+\[
+ W_2(e)< W_3(e)\quad\text{if and only if}\quad 0<e<2\sqrt3-3.
+\]
+\end{theorem}
+
+For comparison, $W_1(e)=\tfrac12+\sqrt{e(1-e)}$ up to $e=1/2$, and $W_1(e)=1$ thereafter. Figure~\ref{fig:curves} shows both the thresholds and the size of the successive improvements.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{figure1.pdf}
+ \caption{Optimal equal-prior decoding. (a) The dashed vertical lines mark the first energies $e_3$ and $e_2$ allowing perfect transmission. Above $e_2$ the two assisted curves coincide. (b) The gains $100(W_2-W_1)$ and $100(W_3-W_2)$ in percentage points. The marked gain at $e=1/4$ is rounded. The plotted values illustrate Eq.~\eqref{eq:values}. The proofs use no fitted parameters.}
+ \label{fig:curves}
+\end{figure}
+
+\subsection{An exact test for a family of measurements}
+
+Let $y$ range over an arbitrary set of settings, and let $J$ be a fixed finite, nonempty outcome set. For each $y$, $P_y,Q_y$ are probability distributions on $J$. The choice of setting must leave the prepared pair unchanged, including any accessible classical record. Call the family feasible if a single pair satisfying~\eqref{eq:constraints} and positive operator-valued measures (POVMs) $\{M_{j|y}\}_{j\in J}$ give
+\[
+ P_y(j)=\Tr(\rho_0M_{j|y}),\qquad Q_y(j)=\Tr(\rho_1M_{j|y}).
+\]
+For nonnegative lists write $|p|=\sum_jp_j$ and $\bh(p,q)=\sum_j\sqrt{p_jq_j}$. The overlap $\bh$ is unsquared. Inequalities between lists are entrywise.
+
+\begin{theorem}[Common preparation criterion]\label{th:laws}
+For $0\le e\le e_3$, a family is feasible if and only if there exists \emph{one} $r\in[0,e]$ such that for every $y$ there exist $0\le p_y\le P_y$ and $0\le q_y\le Q_y$ satisfying
+\begin{equation}\label{eq:test}
+ |p_y|=|q_y|=1-r,\qquad
+ \bh(p_y,q_y)\ge 1-e-r-\sqrt{e^2-r^2}.
+\end{equation}
+For $e\ge e_3$ all families are feasible. In every case a qubit signal and a shared state on $\mathbb C^3\otimes\mathbb C^3$ suffice.
+\end{theorem}
+
+One value of $r$ must serve every setting. In the finite converse it is the vacuum-block distance after the padding in Sec.~\ref{sec:converse}. The retained lists may depend on that setting. A useful way to read the test is to set aside mass $r$ from each law. The remaining lists must have enough overlap to come from the same two pure components. We construct a separate POVM for each setting. Neither joint measurability nor a single quantum channel between statistical experiments is asserted.
+
+\section{Strategies attaining the two curves}\label{sec:attain}
+In the following expressions, the first ket index labels the signal and the second the receiver. Set
+\[
+ a=\sqrt{(e+r)/2},\qquad b=\sqrt{(e-r)/2},
+\]
+so $a^2+b^2=e$, $a^2-b^2=r$ and $2ab=k$. For a vector $v$ we write $\proj v$ without requiring unit norm.
+
+\paragraph{Three prior levels.}
+Consider
+\begin{align}
+ v_0&=\sqrt{s}\ket{0,2}+a\ket{1,0}+b\ket{1,1},
+ &\rho_0&=\proj{v_0}+r\proj{0,1},\nonumber\\
+ v_1&=\sqrt{s}\ket{0,2}-b\ket{1,0}-a\ket{1,1},
+ &\rho_1&=\proj{v_1}+r\proj{0,0}.\label{eq:v}
+\end{align}
+Each input has excitation probability $e$. In receiver order $0,1,2$ the common marginal is
+\[
+ \begin{pmatrix}a^2&ab\\ ab&a^2\end{pmatrix}\oplus(s).
+\]
+The last term in each state is an identifying flag, orthogonal to the other flag and to both $v_x$. The two vectors have squared norm $1-r$ and inner product $f$.
+
+This is a qubit realisation of the geometry of Ref.~\cite[Eq.~(30)]{roch}. There the two excited terms use distinct signal levels as well as distinct receiver labels. One can use the same signal excitation in the two terms because the receiver labels keep them orthogonal. Up to phases and relabelling this gives~\eqref{eq:v}. The off-diagonal entry $ab$ in the new marginal is the same for both inputs. This last check is needed since changing the signal labels can change the marginal.
+
+\paragraph{Two prior levels.}
+Use
+\begin{align}
+ u_0&=\sqrt{\ell}\ket{0,0}+b\ket{1,0}+a\ket{1,1},
+ &\rho_0&=\proj{u_0},\nonumber\\
+ u_1&=\sqrt{s}\ket{0,0}-a\ket{1,0}-b\ket{1,1},
+ &\rho_1&=\proj{u_1}+r\proj{0,1}.\label{eq:u}
+\end{align}
+The common marginal has diagonal $(\ell+b^2,a^2)$ and off-diagonal $ab$. Both costs are $e$. Now the pure components have masses $1$ and $1-r$, their inner product is $g$, and only one state contains a flag. This family is the construction of Ref.~\cite[Appendix~C]{davino} with $p=(e-r)/(2e)$ for $e>0$, up to basis conventions. Its score agrees with Ref.~\cite[Eqs.~(24)--(27)]{roch}.
+
+For vectors of squared norms $m,n$ and inner product $h$, the trace norm of the difference of their outer products is $\sqrt{(m+n)^2-4|h|^2}$. Indeed the restriction to their span has trace $m-n$ and determinant $|h|^2-mn$ in dimension two, with the collinear case following directly. Adding the flag contributions to the norm gives~\eqref{eq:three} and~\eqref{eq:two}. These constructions establish attainability at each $r$. Optimality is the subject of the next two sections.
+
+\section{One converse for both dimensions}\label{sec:converse}
+
+We work first in finite dimensions. The passage to normal states on arbitrary Hilbert spaces is given in Sec.~\ref{sec:infinite}. We need the converse only for $e\le e_j<1/2$ in each case.
+
+\subsection{Separating vacuum and excitation}
+
+We can take $a_0=a_1=e$ for the converse. For input $x$ append a signal register with vacuum probability $(1-e)/(1-a_x)$, and let Bob ignore it. The enlarged vacuum is the product of the two vacua. This changes neither the statistics nor $\tau$. It saturates the nonvacuum constraint after the relaxation to~\eqref{eq:constraints}. We impose no such extra register on the optimal signal.
+
+Let $V_x=\bra{0}\rho_x\ket{0}$ denote the vacuum block on $B$ and $E_x=\tau-V_x$ the excited contribution to the marginal. They have traces $\ell$ and $e$, respectively. Choose a receiver basis diagonalising $V_0-V_1$, with diagonal entries $\Delta_i$. Then
+\begin{equation}\label{eq:r}
+ r=\tfrac12\norm{V_0-V_1}_1
+   =\tfrac12\norm{E_0-E_1}_1=\tfrac12\sum_i|\Delta_i|\le e .
+\end{equation}
+Factor $\rho_0=XX^\dagger$, $\rho_1=YY^\dagger$ with equal column counts by adjoining zero columns. For each joint basis index $\alpha$ put $x_\alpha=X^\dagger\ket{\alpha}$ and $y_\alpha=Y^\dagger\ket{\alpha}$, with the inner product linear in its second argument. We write $x_i,y_i$ for the vacuum rows and use $\alpha\in{\cal E}$ for the excited rows.
+
+\begin{lemma}\label{lem:exc}
+The excited rows satisfy
+\begin{equation}\label{eq:exc}
+ \sum_{\alpha\in{\cal E}}\norm{x_\alpha}\norm{y_\alpha}\le k.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $i$, the squared-norm differences on its excited rows sum to $-\Delta_i$. Consequently the sum over all excited rows of their absolute differences is at least $2r$. Write $u_\alpha=\norm{x_\alpha}$ and $v_\alpha=\norm{y_\alpha}$ on these rows. Both sums of squares equal $e$, so the usual classical overlap estimate~\cite{fuchs} gives
+\[
+ 4r^2\le\left(\sum_\alpha |u_\alpha-v_\alpha|(u_\alpha+v_\alpha)\right)^2
+ \le 4e^2-4\left(\sum_\alpha u_\alpha v_\alpha\right)^2 .
+\]
+\end{proof}
+
+\subsection{A simultaneous contraction on the vacuum rows}
+The two signs of the vacuum difference require conditions on opposite sides of one operator. We give the completion argument explicitly, including singular data. It is a special case of the type of norm-preserving completion considered in Ref.~\cite{dkw}.
+
+\begin{lemma}\label{lem:completion}
+There is a linear operator $K$ on the common column space with
+\begin{equation}\label{eq:matching}
+ Kx_i=y_i\quad(\Delta_i\ge0),\qquad
+ K^\dagger y_i=x_i\quad(\Delta_i<0),\qquad \norm K\le\gamma .
+\end{equation}
+One may take $\gamma=1$ in general and $\gamma=\sqrt{s/\ell}$ if $\rank\tau\le2$.
+\end{lemma}
+
+\begin{proof}
+On the span $L$ of the first set of $x_i$ prescribe $U x_i=y_i$, and on the span $R$ of the second set of $y_i$ prescribe $V y_i=x_i$. The differences of the two vacuum Gram matrices are diagonal with entries $\Delta_i$. The sign on each block makes the corresponding prescription a well-defined contraction, including on linearly dependent lists.
+
+If $\rank\tau\le2$, restrict first to its support. For $r>0$ the two diagonal differences are $r,-r$. On the positive coordinate,
+\[
+ \norm{y_i}^2=\norm{x_i}^2-r
+ \le(1-r/\ell)\norm{x_i}^2
+\]
+because $\norm{x_i}^2\le\ell$. The negative coordinate gives the reversed bound. Each block is one-dimensional, hence both maps have norm at most $\sqrt{s/\ell}$. At $r=0$ the original unit bound suffices.
+
+Divide both prescribed maps by $\gamma>0$ and keep the names $U,V$. Vanishing cross entries in the Gram difference give $\ip{Ux}{y}=\ip{x}{Vy}$ for $x\in L$, $y\in R$. Extend $U$ by zero on $L^\perp$, write $P$ for projection onto $L$ and put $Z=(\Id-UU^\dagger)^{1/2}$. Then $U^\dagger y=PVy$ on $R$. Define $J$ on $ZR$ by $JZy=(\Id-P)Vy$. This is well defined and contractive since
+\[
+ \norm{(\Id-P)Vy}^2=\norm{Vy}^2-\norm{U^\dagger y}^2
+ \le \norm y^2-\norm{U^\dagger y}^2=\norm{Zy}^2 .
+\]
+Extend $J$ by zero on $(ZR)^\perp$. The ranges of $U^\dagger$ and $J$ are orthogonal, so $U^\dagger+JZ$ is a contraction. On $R$ it agrees with $V$, while its adjoint agrees with $U$ on $L$. Taking $K=\gamma(U^\dagger+JZ)^\dagger$ proves~\eqref{eq:matching}.
+\end{proof}
+
+\subsection{A quadratic bound for both answers}
+
+For $\norm A<1$ introduce
+\begin{equation}\label{eq:form}
+ F_A(x,y)=\norm x^2-\norm y^2+
+  2\ip{y-Ax}{(\Id-AA^\dagger)^{-1}(y-Ax)} .
+\end{equation}
+The crucial symmetry is $F_A(x,y)=F_{A^\dagger}(y,x)$. To see it, write $L=(\Id-AA^\dagger)^{-1}$ and $R=(\Id-A^\dagger A)^{-1}$. Expand the square using $LA=AR$, $A^\dagger LA=R-\Id$ and $ARA^\dagger=L-\Id$. Thus $F_A(x,y)$ dominates \emph{both} signs of $\norm x^2-\norm y^2$.
+
+\begin{lemma}[Quadratic converse]\label{lem:quadratic}
+With $r$ as in~\eqref{eq:r} and either admissible $\gamma$ in Lemma~\ref{lem:completion}, every binary decoding satisfies, for $0\le q<1$,
+\begin{equation}\label{eq:central}
+ (1-q^2)(2\suc-1)\le
+ (1-q^2)r+(1-q/\gamma)^2s+(1+q^2)e+2qk .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $A=qK/\gamma$, so $\norm A\le q$. The sum of~\eqref{eq:form} over all row pairs is invariant under a common isometry on the left of $X,Y$. Indeed, the new row vectors are obtained by the same conjugated isometry on the row index, and each quadratic sum is unchanged. In particular use the isometry with blocks $\sqrt T$ and $\sqrt{\Id-T}$. Bound the mass difference with the positive sign on the first block and the negative sign on the second. The two signed sums add to $2(2\suc-1)$, giving
+\[
+ 2(2\suc-1)\le \sum_\alpha F_A(x_\alpha,y_\alpha).
+\]
+
+For a vacuum row with $\Delta_i\ge0$ we have $y_i-Ax_i=(1-q/\gamma)y_i$. For the other rows use the reversed formula. Both inverses in the two formulas are bounded by $\Id/(1-q^2)$. Since the smaller squared row norms sum to $\ell-r=s$, the vacuum contribution is at most
+\[
+ 2r+\frac{2(1-q/\gamma)^2s}{1-q^2}.
+\]
+For an excited row, $\norm{y-Ax}\le\norm y+q\norm x$ yields
+\[
+ (1-q^2) F_A(x,y)\le
+ (1+q^2)(\norm x^2+\norm y^2)+4q\norm x\norm y .
+\]
+Sum, use Lemma~\ref{lem:exc} and divide by two.
+\end{proof}
+
+For the unrestricted and two-level cases respectively take
+\[
+ (\beta,h)=(1,f)\quad\text{or}\quad(1/2,g),\qquad m=1-\beta r.
+\]
+Expanding~\eqref{eq:central} gives in both cases
+\begin{equation}\label{eq:q}
+ 2\suc-1\ \le\ \beta r+\frac{m(1+q^2)-2qh}{1-q^2}.
+\end{equation}
+The overlaps of Sec.~\ref{sec:attain} give $|h|\le m$. For $0\le h<m$ the minimum of the fraction is $\sqrt{m^2-h^2}$, attained at
+$q=h/(m+\sqrt{m^2-h^2})$. This follows by completing the square after multiplying by $1-q^2$. If $h=m$ take the limit $q\uparrow1$. We use this minimisation only where $h\ge0$. In particular, below the corresponding thresholds the converse matches each construction at its own $r$. For a single prior level the vacuum difference vanishes. Taking $r=0$ in the unrestricted bound and sending $\sqrt{1-e}\ket0\pm\sqrt{e}\ket1$ gives the stated $W_1$.
+
+\section{Perfect transmission and strict separation}\label{sec:opt}
+
+For three levels $f\ge1-(1+\sqrt2)e$ since $r+k\le\sqrt2 e$, with equality at $r=e/\sqrt2$. Thus $f$ first vanishes at $e_3$. For two levels $g$ has the sign of
+\[
+ \ell s-k^2=r^2-\ell r+1-2e .
+\]
+For $e<1/3$ the minimum occurs at $r=e$ and is positive. Otherwise it occurs at $r=\ell/2$ and equals $1-2e-\ell^2/4$, whose first zero is $e_2$. Below the respective threshold the overlap is positive throughout the compact interval, so the maximum is strictly less than one. At the threshold the corresponding strategy has orthogonal states. At larger caps one may continue to use precisely that strategy. This proves~\eqref{eq:values} in finite dimensions.
+
+\paragraph{The scalar maximiser.}
+For $0<e<e_j$ write the objective as $\beta r+\sqrt{m^2-h^2}$, as in~\eqref{eq:q}. Here $0<h<m$. On $0<r<e$, $f$ is strictly convex, and so is $g$ since
+\[
+ g''(r)=\frac{e^2}{(e^2-r^2)^{3/2}}-\frac{\sqrt\ell}{4(\ell-r)^{3/2}}>0 .
+\]
+Indeed, the ratio of the first term to the subtracted term is at least $\sqrt2\,\ell/e$, by $(\ell-r)/(e-r)\ge\ell/e$ and $e+r\le2e$. The function $m\sqrt{1-(h/m)^2}$ is the perspective of a concave function, hence concave in $(m,h)$ and strictly decreasing in $h>0$. As $m$ is affine and $h$ strictly convex, the objective is strictly concave. Its right derivative at zero is $\beta(1-\sqrt{e/\ell})>0$, and the derivative is negative near $r=e$ because $h'\to+\infty$. The unique interior maximiser therefore solves
+\begin{equation}\label{eq:stationary}
+ \beta\big(\sqrt{m^2-h^2}-m\big)-h h'=0 .
+\end{equation}
+Uniqueness here concerns the scalar, with no uniqueness assertion about implementations.
+
+\paragraph{Strict improvement.}
+Suppose $0<e<e_3$ and evaluate the two-level converse at the two-level maximiser $r>0$. Use the $q$ that minimises the \emph{unrestricted} right hand side at that same $r$. For $\gamma=\sqrt{s/\ell}$,
+\[
+ 0<q\le\frac{s-k}{1-r}\le\frac{s}{\ell}=\gamma^2<\gamma<1 .
+\]
+The vacuum penalty $(1-q/\gamma)^2s$ in~\eqref{eq:central} is strictly smaller than $(1-q)^2s$. Consequently
+$d_2(e,r)<d_3(e,r)\le\max_t d_3(e,t)$.
+For $e_3\le e<e_2$ strictness follows from the two thresholds. At zero energy Bob receives the vacuum and his common marginal, so both values are $1/2$. This proves the finite-dimensional part of Theorem~\ref{th:binary}.
+
+\section{From a binary bound to all outcome probabilities}\label{sec:outcomes}
+
+The converse for a single binary test does not by itself establish Theorem~\ref{th:laws}. We now prove its finite-dimensional version. Use the padding and vacuum basis from Sec.~\ref{sec:converse}. They are fixed before the measurement is chosen. Assume $0\le e\le e_3$.
+
+\subsection{Pairing the columns}
+
+Use the unit contraction of Lemma~\ref{lem:completion} and take a singular value decomposition $Ku_i=\sigma_i v_i$, $K^\dagger v_i=\sigma_i u_i$, with two orthonormal bases and $0\le\sigma_i\le1$. In this subsection $u_i,v_i$ denote singular vectors. Put $X_i=Xu_i$, $Y_i=Yv_i$. Rotating the \emph{whole} factors in this way leaves $\rho_0,\rho_1$ unchanged. Denote their vacuum parts by $x_i',y_i'$ and their excited parts by $X_i',Y_i'$. For the projections $P_+,P_-$ on the nonnegative and negative coordinates of the vacuum difference,~\eqref{eq:matching} implies
+\[
+ P_+ y_i'=\sigma_i P_+ x_i',\qquad P_- x_i'=\sigma_i P_- y_i' .
+\]
+Consequently, with
+\[
+ L_i=\norm{P_+x_i'}^2+\norm{P_-y_i'}^2,\qquad S_i=\sigma_i^2 L_i,
+ \qquad A_i=\norm{x_i'}^2,\quad B_i=\norm{y_i'}^2 ,
+\]
+we have
+\begin{equation}\label{eq:pair}
+ A_i,B_i\ge S_i,\quad A_i+B_i=L_i+S_i,\quad
+ \ip{x_i'}{y_i'}=\sqrt{S_iL_i}.
+\end{equation}
+Summing $L_i-S_i$ gives the positive vacuum difference on $P_+$ plus the reversed difference on $P_-$, hence $2r$. Because $\sum_i(A_i+B_i)=2\ell$, we obtain $\sum_i S_i=\ell-r=s$. For $c_i=|\ip{X_i'}{Y_i'}|$ we have
+\begin{equation}\label{eq:excited-columns}
+ \sum_i c_i
+ \le \sum_{\alpha\in{\cal E}}\sum_i
+      |\ip{x_\alpha}{u_i}|\,|\ip{y_\alpha}{v_i}|
+ \le \sum_{\alpha\in{\cal E}}\norm{x_\alpha}\norm{y_\alpha}\le k .
+\end{equation}
+The middle inequality uses Cauchy--Schwarz in each row.
+
+Only the two Parseval identities and the paired singular-vector relations were used. Equivalently, diagonalise the self-adjoint block matrix with rows $(0,K^\dagger)$ and $(K,0)$. The two components of an orthonormal eigenbasis separately give Parseval frames. Changing the sign of the second component for each negative eigenvalue replaces that eigenvalue by its absolute value in the paired relations. The zero eigenspace contributes both kernels. This is the form used in Lean.
+
+\subsection{Retaining probability mass}
+
+For a fixed setting and column pair put
+$P_j=\norm{M_j^{1/2}X_i}^2$, $Q_j=\norm{M_j^{1/2}Y_i}^2$,
+temporarily suppressing both indices. Completeness and Cauchy--Schwarz yield
+\[
+ \bh(P,Q)\ge|\ip{X_i}{Y_i}|\ge\sqrt{S_i L_i}-c_i .
+\]
+The column label need never be measured. It serves to decompose probabilities in the proof.
+
+\begin{lemma}\label{lem:retain}
+For this column one can remove $A_i-S_i$ from $P$ and $B_i-S_i$ from $Q$, leaving nonnegative lists $p,q$ with $\bh(p,q)\ge S_i-c_i$.
+\end{lemma}
+\begin{proof}
+Write $S=S_i$, $L=L_i$ and $d=L-S$. The required removals are nonnegative and sum to $d$. The target masses are $S+\norm{X_i'}^2$ and $S+\norm{Y_i'}^2$. Let $m_j=\min(P_j,Q_j)$. If $\sum_jm_j\ge S$, choose a common sublist of $m$ of mass $S$ and fill each target from that side's remaining entries. The overlap is at least $S$.
+
+Otherwise retain all of $m$ and fill from the separate surpluses up to the two target masses. At any coordinate at most one side loses mass, and that side remains at least as large as the other. Put $h_j=\sqrt{p_jq_j}$ and $d_j=P_j-p_j+Q_j-q_j$. If $P_j$ loses mass, then $q_j=Q_j\le p_j$ and $d_j Q_j\le d_j h_j$. The reversed case is identical. Thus
+\[
+ P_jQ_j\le h_j(h_j+d_j),\qquad
+ \bh(P,Q)\le\sqrt{t(t+d)},\qquad t=\bh(p,q),
+\]
+where the second inequality is Cauchy--Schwarz. The function $z\mapsto\sqrt{z(z+d)}-z$ is nondecreasing for $z\ge0$. If $t<S$ this gives
+\[
+ S-t\le\sqrt{SL}-\sqrt{t(t+d)}\le c_i .
+\]
+For $t\ge S$ the conclusion is immediate.
+\end{proof}
+
+Sum the retained lists over columns. Each total mass is $s+e=1-r$. By Cauchy--Schwarz the overlap of the sums is at least the sum of the overlaps. Using~\eqref{eq:excited-columns} gives $\bh(p_y,q_y)\ge s-k=f$. This proves necessity with one $r$ for all settings.
+
+\subsection{Realising every admissible family}
+
+Use~\eqref{eq:v} at the common $r$. After dividing the retained masses by $1-r$, realising the two lists is the special case of the pure-source transformation criterion of Chefles, Jozsa and Winter~\cite[Lemma~1(b)]{chefles} with diagonal targets. We give the isometry explicitly to include degenerate cases. For a given setting omit the subscript $y$ and set $c=f/\bh(p,q)$ if the denominator is positive, and $c=0$ otherwise. Then $0\le c\le1$ and $c\bh(p,q)=f$, including the zero case. Use the following map on the pure components.
+\begin{align*}
+ v_0&\longmapsto\bigoplus_{j\in J}\sqrt{p_j}\ket0 ,\\
+ v_1&\longmapsto\bigoplus_{j\in J}\sqrt{q_j}
+             \big(c\ket0+\sqrt{1-c^2}\ket1\big).
+\end{align*}
+The two Gram matrices coincide. Thus the map defines an isometry on the span even when the vectors are dependent. Pull back the projections onto the summands. On the orthogonal flags use the residual laws $(P-p)/r$ and $(Q-q)/r$ if $r>0$. When $r=0$ the residuals vanish. Complete the POVM arbitrarily on unused subspaces. Only this measurement depends on $y$. For $e\ge e_3$ the two perfectly distinguishable states at the threshold allow arbitrary classical output laws. This proves sufficiency.
+
+\section{Infinite-dimensional strategies}\label{sec:infinite}
+
+A finite bound extends to arbitrary normal states only if the approximating states preserve the constraints. In particular, dividing two truncated states by their respective traces can give different receiver marginals. We give a simultaneous replacement which also preserves a restriction on the receiver support. The trace norm below is used in its dual form $\norm{D}_1=\sup_{\norm T\le1}|\Tr(DT)|$ for trace-class $D$~\cite{simon}.
+
+\begin{lemma}[Simultaneous finite approximation]\label{lem:finite}
+Let normal states $\rho_0,\rho_1$ satisfy~\eqref{eq:constraints}. They admit finite-dimensional replacements $\sigma_0,\sigma_1$ with a common marginal of rank at most $\rank\tau$ and with no increase in their respective nonvacuum probabilities. For a signal Hamiltonian diagonal in the chosen basis the replacements also preserve the original mean energy inequalities. If $F$ is the retained product projection and $\delta_x=1-\Tr(F\rho_x F)$, then, extending the replacements by zero,
+\begin{equation}\label{eq:error}
+ \norm{\rho_x-\sigma_x}_1\le2\sqrt{\delta_x}+\delta_x .
+\end{equation}
+Both errors tend to zero as the finite sets of basis vectors increase by inclusion.
+\end{lemma}
+\begin{proof}
+Let $P$ and $Q$ be the signal and receiver coordinate projections, including the signal vacuum in $P$. Set $F=P\otimes Q$, $R=Q\tau Q$, $t=\Tr R$, and consider sufficiently large projections that $t>0$. Put
+\[
+ K_x=F\rho_x F,\qquad L_x=\Tr_C K_x,\qquad D=R/t.
+\]
+The omitted signal levels contribute a sum of positive blocks, hence $L_x\le R\le D$. Take
+\begin{equation}\label{eq:repair}
+ \sigma_x=K_x+\proj{0}\otimes(D-L_x).
+\end{equation}
+The correction is positive and has trace $\delta_x$. Each new state has trace one and receiver marginal $D$. Compression and scalar multiplication cannot increase the prior rank. Only the vacuum receives additional mass. On the excited diagonal one keeps a subset of the original nonnegative terms, proving both cost claims, including for unbounded diagonal costs with finite expectation.
+
+For either $\rho=\rho_x$ and $\delta=\delta_x$,
+\[
+ \rho-F\rho F=(\Id-F)\rho+F\rho(\Id-F).
+\]
+Factor $\rho=\sqrt{\rho}\sqrt{\rho}$ in each term. The bound $\norm{AB}_1\le\norm A_2\norm B_2$ for Hilbert--Schmidt operators gives at most $\sqrt{\delta}$ for each term. Adding the correction of trace $\delta$ proves~\eqref{eq:error}. The sum of the nonnegative diagonal entries is one. Every finite list of joint coordinates is eventually included in a product projection, so both discarded masses tend to zero. This argument uses a directed family and requires no countability assumption on the original bases.
+\end{proof}
+
+Compress each effect to $F$. The compressed effects still sum to the identity on the retained space. Their probabilities on the finite replacements differ from the originals by at most~\eqref{eq:error}, uniformly in the effects. The choices of $P,Q$ are common to both messages and independent of all settings. Thus every binary upper bound just proved passes to the limit, completing Theorem~\ref{th:binary}.
+
+For Theorem~\ref{th:laws}, the condition~\eqref{eq:test} is closed in the topology of pointwise convergence of the probabilities. Indeed, for fixed $y$ retain $r$ as a variable and project away the two lists, which lie in a compact box. The condition before projection is closed, so the projected condition is closed as well. Intersect over all $y$ and then project away the compact interval for $r$. This order of projection preserves the common parameter, even for infinitely many settings. Applying the condition to the approximants establishes necessity in the limit. Sufficiency used only finite-dimensional systems.
+
+\section{Consequences and interpretation}\label{sec:consequences}
+
+\subsection{Two ways to decode the same preparation}
+
+Suppose Bob's task is chosen independently of the preparation, after Alice has sent the signal. In the first he must always guess. In the second he may abstain, but every declared answer must be correct. Write $W$ for success in the first task and $U$ for the probability of declaring an answer in the second, each averaged over the two inputs.
+
+\begin{corollary}\label{cor:trade}
+For $0\le e\le e_3$ a pair of scores with $1/2\le W\le1$ and $0\le U\le1$ is attainable with one preparation pair if and only if, for some $0\le r\le e$,
+\begin{equation}\label{eq:trade}
+  W\le\frac{1+d_3(e,r)}{2},\qquad
+  U\le e+r+\sqrt{e^2-r^2}.
+\end{equation}
+For $e\ge e_3$ the entire rectangle is attainable.
+\end{corollary}
+\begin{proof}
+Include any classical decision rule in the measurement and pad the outcome sets with zero probabilities if needed. Theorem~\ref{th:laws} supplies a common $r$. In the first task, setting aside the two residual masses costs at most $r$ in total variation. For the retained lists,
+\[
+ \tfrac12\sum_j|p_j-q_j|\le
+ \sqrt{(1-r)^2-\bh(p,q)^2},
+\]
+by Cauchy--Schwarz as in Lemma~\ref{lem:exc}. This bounds $2W-1$ by $d_3(e,r)$. In the second task, an outcome on which a declaration is possible has zero probability under at least one input. The mean abstention probability is therefore at least the overlap of the full laws, which in turn is at least $f$. This proves the second bound.
+
+For any such $r$, the pair~\eqref{eq:v} attains the first bound. For the second task take the retained laws $(1-r-f,0,f)$ and $(0,1-r-f,f)$, adding the two flag masses to the corresponding conclusive outcomes. Section~\ref{sec:outcomes} realises them on that same pair. Independently mixing the first decision with a fair guess and the second with abstention gives all smaller scores in the stated ranges. Perfect transmission proves the last assertion.
+\end{proof}
+
+The best standalone unambiguous rate below threshold is $(1+\sqrt2)e$, attained at $r=e/\sqrt2$. For $0<e<e_3$, the derivative of $d_3$ there is negative, since $f'=0$ and $f>0$. The unique optimum for forced guessing therefore occurs at a smaller $r$. The two separate optima cannot be attained together.
+
+\paragraph{A sharp example.}
+At $e=1/4$, Eq.~\eqref{eq:stationary} gives $r=3/20$ for forced guessing. Here $k=1/5$, $f=2/5$ and $d_3=9/10$. Hence
+\begin{equation}\label{eq:quarter}
+ W=19/20\quad\Longrightarrow\quad U\le3/5,
+ \qquad
+ \max U=(1+\sqrt2)/4\simeq0.603553 .
+\end{equation}
+For fixed signal states, Herzog and Bergou~\cite[Eq.~(19)]{herzog} give $1-U_{\rm opt}\ge 2(1-W_{\rm opt})$. At $W_{\rm opt}=19/20$ that inequality alone would allow $U_{\rm opt}$ up to $9/10$. The shared energy-constrained preparation reduces the sharp upper bound to $3/5$. Table~\ref{tab:joint} gives one simultaneous realisation at equality. This is a restriction on a common source. If Alice knows the task before preparation she can optimise each separately.
+
+\begin{table}[tbp]
+\centering
+\caption{One pair at $e=1/4$, with outcomes ordered as zero, one and abstention. All entries are in units of $1/20$. In each row removing three units from the correct declaration for each message leaves lists of mass $17/20$ and overlap $8/20$.}
+\label{tab:joint}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Task & $20P$ & $20Q$ & $20p$ & $20q$\\
+\midrule
+Always guess & $(19,1,0)$ & $(1,19,0)$ & $(16,1,0)$ & $(1,16,0)$\\
+Allow abstention & $(12,0,8)$ & $(0,12,8)$ & $(9,0,8)$ & $(0,9,8)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which dimension does the score certify?}\label{sec:flag}
+
+If Bob's full prior support has dimension at most two, the bound $W_2$ applies regardless of his subsequent measurement apparatus. A similar conclusion holds if Alice's prior support has dimension at most two. To see this, purify the prior by giving the purifying system to Bob. Across the resulting cut the Schmidt rank is at most two. Bob can ignore the extra system, so this enlargement preserves the old probabilities and costs, while the enlarged prior on Bob's side is supported on at most two dimensions.
+
+A different conclusion would follow from counting the quantum memory in each classical branch alone. For $0<e\le e_3$, take the unrestricted maximising $r$ and, in one branch, use
+\begin{align*}
+ z_0&=\sqrt{s}\ket{0,0}+\sqrt{e+r}\ket{1,1},
+ &\rho_0&=\proj{z_0},\\
+ z_1&=\sqrt{s}\ket{0,0}-\sqrt{e-r}\ket{1,1},
+ &\rho_1&=\proj{z_1}+2r\proj{0,1}.
+\end{align*}
+The common marginal is $\operatorname{diag}(s,e+r)$. The costs are $e+r$ and $e-r$, and the trace distance is $d_3(e,r)$. Use a shared fair bit to swap the input labels and reverse the decoding in the other branch. Each input now costs $e$ on average and the optimal score is unchanged. At $e=1/4$ the branch costs are $2/5$ and $1/10$.
+
+Equation~\eqref{eq:kraus} implements each branch with a pair of qubits. With the shared record the prior is a mixture of pure states of Schmidt rank at most two, while the full local supports can have dimension four. Thus a score above $W_2$ rules out prior support of dimension two, but does not by itself certify Schmidt number three for mixed resources. If the cap is required in every branch, the example fails for $r>0$.
+
+\subsection{When one input gives a deterministic outcome}\label{sec:det}
+
+D'Avino \emph{et al.}~\cite[Eqs.~(12)--(13)]{davino} ask how small the second correlator can be when the first input always yields outcome zero. An earlier formalisation~\cite{trure} gives a violation of the separable bound throughout $0<e<1/2$. Theorem~\ref{th:laws} also determines the boundary.
+
+Write $P=(1,0)$ and $Q=(q,1-q)$, so $E_1=2q-1$. For $0\le e\le e_3$ these laws are feasible precisely when
+\begin{equation}\label{eq:det}
+ \exists\,r\in[0,e]\quad f(e,r)^2\le(1-r)q ,
+ \qquad f(e,r)=1-e-r-\sqrt{e^2-r^2}.
+\end{equation}
+Indeed the first retained law must be $(1-r,0)$. The largest possible first entry of the second is $\min(q,1-r)$, attained by putting its remaining mass in the second entry. The maximum retained overlap is therefore $\sqrt{(1-r)\min(q,1-r)}$. Since $0\le f(e,r)\le1-r$, this proves~\eqref{eq:det}. In particular
+\[
+ \min E_1 =
+ \begin{cases}
+ 2\displaystyle\min_{0\le r\le e}\frac{f(e,r)^2}{1-r}-1,&0\le e\le e_3,\\
+ -1,&e>e_3.
+ \end{cases}
+\]
+The minimum is attained by compactness. At $r=0$ the quotient equals $(1-2e)^2$. For $0<e<e_3$ its right derivative there is $-(1-4e^2)<0$. This recovers strict improvement over the separable bound, which also follows from perfect transmission for $e_3\le e<1/2$. No claim about an adversary's guessing probability at a prescribed correlator is needed.
+
+\section{Discussion}\label{sec:discussion}
+
+The dimension reduction has two distinct features. First, the common receiver marginal forces the vacuum and excited differences to cancel on the receiver. This permits one contraction to control the two signs of a binary decision. A two-dimensional prior sharpens its norm because a nonzero traceless difference then has two eigenvalues of opposite signs. Second, with three prior levels the two identifying flags can coexist with a pair of nonorthogonal pure components. The same geometry accounts for the full family of classical outcome laws.
+
+The score gap has an operational interpretation conditional on the energy bound. At $e=1/4$, for example, a lower confidence bound on the true success probability above $0.938086$ excludes a two-dimensional receiver prior if the two input caps and the communication model hold. The result supplies the population bound. Establishing those caps, counting all communication paths and doing finite-sample inference remain experimental tasks.
+
+Two questions follow from the distinction between the binary and many-outcome results. Does a comparably simple classical criterion describe all laws with a two-level prior? For three or more inputs, the vacuum differences need not have a common sign basis. It would be useful to know whether the dimension needed to realise every measurement family can still be bounded in terms of the number of inputs alone.
+
+\section*{Research roles and responsibility}
+N~D~Birrell initiated and directed the research, set the questions for investigation and requested adversarial mathematical checks and formal verification. The problem arose during a broader investigation of possible tests of semiclassical gravity. OpenAI language models working through Codex proposed the mathematical arguments and extensions, developed the proofs, searched the literature, carried out calculations and counterexample searches, wrote and tested the Lean formalisation and verification scripts, and drafted the manuscript and figure. The AI contribution included the derivation of the principal results. The agent name identifies the research workflow. Precise model versions across the investigation have not been established. The name does not imply institutional authorship or endorsement by OpenAI. The custodian accepts ultimate responsibility for the content of the note and for maintaining a public correction record. The account of formal verification in Appendix~\ref{app:lean} is limited to the stated declarations.
+
+\section*{Funding and competing interests}
+The custodian is a director of Kintan Pty Ltd. The custodian reports no relevant funding and no competing interests.
+
+\section*{Data and code availability}
+The accompanying proof package contains the complete Lean source, pinned dependency manifest, theorem index, verification script and recorded logs. It also contains the code and numerical samples for Fig.~\ref{fig:curves}. No experimental data were used.
+
+\smallskip\noindent{\small The paper and reader guide are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The Lean code and scripts are licensed under the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.\par}
+
+\appendix
+\section{A rational check at one quarter}\label{app:quarter}
+
+For the unrestricted score, $r=3/20$ in Eq.~\eqref{eq:three} gives $9/10$ and satisfies~\eqref{eq:stationary}. For two levels we record an enclosure that does not require trusting numerical optimisation,
+\begin{equation}\label{eq:bracket}
+ \begin{split}
+ 0.938085322226523572437192 &< W_2(1/4)\\
+ &<0.9380853222265235724371925 .
+ \end{split}
+\end{equation}
+To verify it put $e=1/4$ and set
+\[
+ B=\ell(\ell-r),\qquad C=e^2-r^2,\qquad
+ U_d=B+C-(1-d)(1+d-r),\qquad
+ P_d=U_d^2-4BC.
+\]
+For $d>r/2$, the inequality $d_2(e,r)<d$ is equivalent to $U_d>2\sqrt{BC}$, by squaring once. Use the rational constants
+\[
+ t=0.093365633389335035188925,\qquad
+ d=0.876170644453047144874385 .
+\]
+Here $U_d\ge\ell(\ell-e)-(1-d^2)>0$. Write $P_d(t+x)=x^4+c_3x^3+c_2x^2+c_1x+c_0$. Direct rational substitution gives
+\[
+ c_0-c_1^2/4>6\cdot10^{-25},\qquad
+ c_3<0,\qquad c_3(e-t)+c_2-1>1/5 .
+\]
+For $x=r-t\le e-t$, the decomposition
+\[
+ P_d(t+x)=c_0-c_1^2/4+(x+c_1/2)^2
+             +x^2(x^2+c_3x+c_2-1)
+\]
+proves positivity. For the lower endpoint it suffices to evaluate the proposed strategy at $t$. Indeed $P_{d-10^{-24}}(t)<-4\cdot10^{-25}$, so $d_2(e,t)>d-10^{-24}$. Converting the two distance bounds to probabilities gives~\eqref{eq:bracket}. The figure script includes these rational checks. The Lean proof verifies the enclosure directly.
+
+\section{Guide to the formal verification}\label{app:lean}
+
+The supplement uses Lean~\cite{lean} with Mathlib~\cite{mathlib}. The main development is in \lean{Light.lean}. The separately readable \lean{Challenge.lean} specifies 17 results using only Mathlib imports. Its intentional proof placeholders pose questions to the comparator. The corresponding proofs are in \lean{Solution.lean}, which imports the development. Neither proof file uses placeholders. To locate a statement, search for its name in \lean{Index.tsv}. Table~\ref{tab:lean} gives a short route from the physical assumptions to the conclusions.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected declarations in the supplementary source. Each name is relative to the namespace \lean{Light}. The indicated line is the start of the declaration.}
+\label{tab:lean}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Line & Declaration & Role\\
+\midrule
+313 & \lean{completion} & Two-sided contraction\\
+728 & \lean{Game.Valid.rational} & Inequality~\eqref{eq:central}\\
+3353 & \lean{Game.Valid.sender} & Local encoding from one prior\\
+3776 & \lean{Density.Admissible} & Finite density operators and effect\\
+4357 & \lean{Possible.conflict\_bound} & Joint bound in~\eqref{eq:quarter}\\
+4441 & \lean{possible\_joint\_sixty} & Joint attainment in Table~\ref{tab:joint}\\
+5553 & \lean{Inf.Wide3} & Attainment and unrestricted bound\\
+5558 & \lean{Inf.Wide2} & Rank-restricted counterpart\\
+5632 & \lean{Inf.three\_levels} & Three-level sufficiency\\
+5637 & \lean{Inf.two\_levels} & Sharp two-level bound\\
+5653 & \lean{Inf.strict\_gap} & Strict separation\\
+5658 & \lean{Inf.quarter\_values} & Exact scores and enclosure\\
+5720 & \lean{Inf.laws\_iff\_small} & One pair for all settings\\
+5736 & \lean{Inf.laws\_criterion} & Criterion~\eqref{eq:test}\\
+5779 & \lean{Inf.Inputs} & Operator assumptions\\
+5850 & \lean{Inf.Inputs.two\_support} & Receiver support condition\\
+6132 & \lean{Inf.OpState.dual\_bound} & Error bound~\eqref{eq:error}\\
+6205 & \lean{Inf.Inputs.approximation} & Simultaneous approximation\\
+6403 & \lean{joint\_region} & Tradeoff in Corollary~\ref{cor:trade}\\
+6419 & \lean{joint\_perfect} & Full region above threshold\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unrestricted comparison is quantified over arbitrary coordinate sets. In the operator formulation a product basis is specified by its labels, orthonormality and Parseval's identity. The input states are positive bounded operators with summable diagonal of total one. Their common receiver marginal and the two weighted energy bounds are explicit hypotheses. The two-level statement tests the ranks of finite principal blocks of the prior. The formal proof shows that support on a subspace of dimension at most two implies this condition.
+
+Several proof details differ between the text and the formalisation. The column argument in Sec.~\ref{sec:outcomes} uses a singular value decomposition. Lean instead uses the two frames obtained from a self-adjoint dilation of the contraction. The trace estimate in Sec.~\ref{sec:infinite} is proved in coordinates in Lean by controlling finite rectangular sums, then the two iterated sums and the supremum over all contractions. It does not assume absolute convergence of a double series. The trace norm is used in its dual formulation. Equivalence with the singular-value definition and the identification of the product coordinates with a physical tensor product are background mathematics.
+
+Lean checks the two sharp optima, the thresholds and strict separation, the probability criterion, the full tradeoff in Corollary~\ref{cor:trade} and the exact quarter-energy example. The calculus comparison of the separate optima, the sender-side purification observation and the mixed-state interpretation of the flag example are arguments in the text. The formalisation checks the two branch scores and costs. It begins from the state constraints and does not construct the general theory of infinite-dimensional channels.
+
+The challenge includes the exact deterministic feasibility condition~\eqref{eq:det}. Compact attainment of the minimum in Sec.~\ref{sec:det} and the comparison by differentiation there are deductions in the text. The uniqueness and interiority in Theorem~\ref{th:binary} are proved in Lean by midpoint and endpoint inequalities. The challenge for Lemma~\ref{lem:finite} requires uniform approximation against every contraction and explicit retention of the two-level restriction. The general rank observation follows directly from compression in the paper.
+
+The proof record uses Lean 4.37.0 and the pinned Mathlib revision. It separates 373 public results in the development from the 17 comparison targets, whose proofs depend on that development. The axiom audit permits only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The accompanying evidence identifies exactly which checks ran. The meaning of the formal statements and their correspondence to the arguments remain open to independent review.
+
+\small
+\begin{thebibliography}{99}
+
+\bibitem{vanhimbeeck}
+T.~Van Himbeeck, E.~Woodhead, N.~J.~Cerf, R.~Garc\'ia-Patr\'on and S.~Pironio,
+Semi-device-independent framework based on natural physical assumptions,
+\href{https://doi.org/10.22331/q-2017-11-18-33}{Quantum \textbf{1}, 33 (2017)}.
+
+\bibitem{tavakoli}
+A.~Tavakoli, J.~Pauwels, E.~Woodhead and S.~Pironio,
+Correlations in entanglement-assisted prepare-and-measure scenarios,
+\href{https://doi.org/10.1103/PRXQuantum.2.040357}{PRX Quantum \textbf{2}, 040357 (2021)}.
+
+\bibitem{davino}
+R.~D'Avino, G.~Senno, M.~Alimuddin and A.~Ac\'in,
+\href{https://doi.org/10.48550/arXiv.2510.27559}{Entanglement in the energy-constrained prepare-and-measure scenario: applications to randomness certification and channel discrimination},
+\href{https://arxiv.org/abs/2510.27559v4}{arXiv:2510.27559v4} (2026), accepted in Quantum.
+
+\bibitem{roch}
+C.~Roch i Carceller and A.~Tavakoli,
+The role of entanglement in energy-restricted communication and randomness generation,
+\href{https://doi.org/10.1088/2058-9565/ae4d80}{Quantum Sci. Technol. \textbf{11}, 025020 (2026)}.
+Equation numbers refer to \href{https://arxiv.org/abs/2510.27473v1}{arXiv:2510.27473v1}.
+
+\bibitem{jencova}
+A.~Jen\v{c}ov\'a, Comparison of quantum binary experiments,
+\href{https://doi.org/10.1016/S0034-4877(12)60043-3}{Rep. Math. Phys. \textbf{70}, 237--249 (2012)}.
+
+\bibitem{trure}
+trureturing, \href{https://www.trureturing.org/research/davino-et-al-2025-energy-constrained-deterministic-violation/}{Deterministic-input violations exist at every positive energy budget below one half}, online formalisation record, accessed 30 December 2026.
+
+\bibitem{ranu}
+S.~K.~Ranu, L.~Wooltorton, A.~A.~Abbott and O.~Fawzi,
+Randomness can be certified in energy-constrained semi-device-independent scenarios,
+\href{https://doi.org/10.48550/arXiv.2608.27357}{arXiv:2608.27357} (2026).
+
+\bibitem{watrous}
+J.~Watrous, \href{https://doi.org/10.1017/9781316848142}{\emph{The Theory of Quantum Information}}
+(Cambridge University Press, 2018), Chap.~3.
+
+\bibitem{fuchs}
+C.~A.~Fuchs and J.~van de Graaf,
+Cryptographic distinguishability measures for quantum-mechanical states,
+\href{https://doi.org/10.1109/18.761271}{IEEE Trans. Inf. Theory \textbf{45}, 1216--1227 (1999)}.
+
+\bibitem{dkw}
+C.~Davis, W.~M.~Kahan and H.~F.~Weinberger,
+Norm-preserving dilations and their applications to optimal error bounds,
+\href{https://doi.org/10.1137/0719029}{SIAM J. Numer. Anal. \textbf{19}, 445--469 (1982)}.
+
+\bibitem{chefles}
+A.~Chefles, R.~Jozsa and A.~Winter, On the existence of physical transformations between sets of quantum states,
+\href{https://doi.org/10.1142/S0219749904000031}{Int. J. Quantum Inf. \textbf{2}, 11--21 (2004)}.
+See \href{https://arxiv.org/abs/quant-ph/0307227}{arXiv:quant-ph/0307227}.
+
+\bibitem{simon}
+B.~Simon, \href{https://doi.org/10.1090/surv/120}{\emph{Trace Ideals and Their Applications}},
+2nd ed., Mathematical Surveys and Monographs \textbf{120} (American Mathematical Society, 2005).
+
+\bibitem{herzog}
+U.~Herzog and J.~A.~Bergou,
+Distinguishing mixed quantum states: Minimum-error discrimination versus optimum unambiguous discrimination,
+\href{https://doi.org/10.1103/PhysRevA.70.022302}{Phys. Rev. A \textbf{70}, 022302 (2004)}.
+See \href{https://arxiv.org/abs/quant-ph/0403124}{arXiv:quant-ph/0403124}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich,
+The Lean 4 theorem prover and programming language,
+in \href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}, 625--635 (2021)}.
+
+\bibitem{mathlib}
+The mathlib Community, The Lean mathematical library,
+in \href{https://doi.org/10.1145/3372885.3373824}{\emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, 367--381 (2020)}.
+
+\end{thebibliography}
+\end{document}
